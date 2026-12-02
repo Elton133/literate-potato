@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Full-length masters — never served, never committed
 /media-source/
+
+# the template is safe to commit — it holds names, not secrets
+!.env.example

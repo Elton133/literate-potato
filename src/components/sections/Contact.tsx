@@ -20,7 +20,8 @@ export function Contact() {
         )}
       </div>
       <div className={styles.right} data-reveal="fade">
-        <ContactForm />
+        {/* read on the server: the key itself never reaches the browser */}
+        <ContactForm emailReady={Boolean(process.env.RESEND_API_KEY && process.env.BOOKINGS_TO_EMAIL)} />
       </div>
 
       <footer className={styles.footer}>

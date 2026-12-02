@@ -23,9 +23,11 @@ export function Header() {
       frame = 0;
       const line = window.innerHeight * 0.4;
       let current: string | null = null;
+      // only while the reading line is actually inside a linked section —
+      // sections without a nav link (Gallery, Stage…) show no underline
       for (const { href } of NAV) {
-        const el = document.querySelector(href);
-        if (el && el.getBoundingClientRect().top <= line) current = href;
+        const r = document.querySelector(href)?.getBoundingClientRect();
+        if (r && r.top <= line && r.bottom > line) current = href;
       }
       setActive(current);
     };
