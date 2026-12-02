@@ -1,0 +1,81 @@
+.wrap {
+  display: grid;
+  gap: 18px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--paper-60);
+}
+.nav {
+  display: flex;
+  gap: 8px;
+}
+.nav button {
+  padding: 10px 14px;
+  border: 1px solid var(--paper-20);
+  background: transparent;
+  color: var(--white);
+  transition: background-color 300ms, color 300ms, opacity 300ms;
+}
+.nav button:hover:not(:disabled) {
+  background: var(--white);
+  color: var(--black);
+}
+.nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* One row, one height; the strip runs to the right screen edge so the
+   next photograph always peeks in. */
+.strip {
+  display: flex;
+  gap: clamp(12px, 1.4vw, 20px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  margin-right: calc(-1 * var(--gutter));
+  padding-right: var(--gutter);
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.strip:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 6px;
+}
+
+.slide {
+  flex: none;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.img {
+  display: block;
+  height: clamp(320px, 58vh, 600px);
+  width: auto;
+  max-width: 82vw;
+  object-fit: cover;
+}
+.slide figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+  color: var(--paper-60);
+}
+
+@media (max-width: 759px) {
+  .controls .nav {
+    display: none; /* swipe on phones */
+  }
+  .img {
+    height: 52svh;
+    max-width: 84vw;
+  }
+}

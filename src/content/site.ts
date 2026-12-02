@@ -112,16 +112,18 @@ export const photos = {
    * the section isn't one outfit, one backdrop.
    */
   gallery: [
-    // wide · tall · tall · wide — landscapes only in the wide frames,
-    // portraits only in the tall ones, so nothing is cropped to a sliver.
-    { src: "/images/live/carnival-of-stars/02.jpg", width: 1280, height: 853, caption: "Carnival of Stars", alt: "Craig Osae performing in a red sweatshirt at Carnival of Stars", focus: "72% 35%" },
-    { src: "/images/craig-osae-stool-denim.jpg", width: 2400, height: 3600, caption: "Studio", alt: "Craig Osae seated on a stool in a black knit and jeans", focus: "50% 25%" },
-    { src: "/images/live/octagon-2025/02.jpg", width: 1170, height: 1465, caption: "OCTAGON Concert 2025", alt: "Craig Osae singing on stage at OCTAGON Concert 2025", focus: "50% 40%" },
-    { src: "/images/live/supernatural-night/02.jpg", width: 1280, height: 989, caption: "Supernatural Night", alt: "Craig Osae performing at Supernatural Night", focus: "50% 30%" },
-    { src: "/images/live/carnival-of-stars/01.jpg", width: 1280, height: 853, caption: "Carnival of Stars", alt: "Craig Osae performing with the band at Carnival of Stars", focus: "55% 35%" },
-    { src: "/images/craig-osae-smile.jpg", width: 2505, height: 3600, caption: "Studio", alt: "Craig Osae smiling, holding his sunglasses", focus: "50% 30%" },
-    { src: "/images/craig-osae-stool-bw.jpg", width: 2817, height: 3600, caption: "Studio", alt: "Black-and-white photograph of Craig Osae on a stool", focus: "50% 45%" },
-    { src: "/images/live/supernatural-night/03.jpg", width: 1280, height: 989, caption: "Supernatural Night", alt: "Craig Osae with the microphone at Supernatural Night", focus: "62% 30%" },
+    // One linear filmstrip — every photo keeps its full shape (no crops),
+    // live and studio alternating.
+    { src: "/images/live/carnival-of-stars/02.jpg", width: 1280, height: 853, caption: "Carnival of Stars", alt: "Craig Osae performing in a red sweatshirt at Carnival of Stars" },
+    { src: "/images/craig-osae-stool-denim.jpg", width: 2400, height: 3600, caption: "Studio", alt: "Craig Osae seated on a stool in a black knit and jeans" },
+    { src: "/images/live/octagon-2025/02.jpg", width: 1170, height: 1465, caption: "OCTAGON Concert 2025", alt: "Craig Osae singing on stage at OCTAGON Concert 2025" },
+    { src: "/images/craig-osae-smile.jpg", width: 2505, height: 3600, caption: "Studio", alt: "Craig Osae smiling, holding his sunglasses" },
+    { src: "/images/live/supernatural-night/02.jpg", width: 1280, height: 989, caption: "Supernatural Night", alt: "Craig Osae performing at Supernatural Night" },
+    { src: "/images/craig-osae-stool-bw.jpg", width: 2817, height: 3600, caption: "Studio", alt: "Black-and-white photograph of Craig Osae on a stool" },
+    { src: "/images/live/carnival-of-stars/01.jpg", width: 1280, height: 853, caption: "Carnival of Stars", alt: "Craig Osae performing with the band at Carnival of Stars" },
+    { src: "/images/craig-osae-chair-denim.jpg", width: 2647, height: 3600, caption: "Studio", alt: "Craig Osae seated on a wooden chair in a black knit and jeans" },
+    { src: "/images/live/supernatural-night/03.jpg", width: 1280, height: 989, caption: "Supernatural Night", alt: "Craig Osae with the microphone at Supernatural Night" },
+    { src: "/images/craig-osae-chair-03.jpg", width: 2706, height: 3600, caption: "Studio", alt: "Craig Osae seated on a wooden chair, hand to his chin" },
   ] as Media[],
   /*
    * Also available, not currently shown: craig-osae-full-length-01/02,

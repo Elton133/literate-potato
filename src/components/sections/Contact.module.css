@@ -171,6 +171,45 @@
   background: var(--coffee);
   color: var(--white);
 }
+/* honeypot: off-screen, unreachable for people */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.err {
+  color: #e8a08a;
+}
+
+/* Sent state replaces the form */
+.sent {
+  display: grid;
+  gap: 16px;
+  padding-top: clamp(0px, 5vw, 96px);
+}
+.sentTitle {
+  margin: 0;
+  font-size: clamp(56px, 7vw, 120px);
+}
+.sentText {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--paper-60);
+}
+.again {
+  justify-self: start;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--paper-20);
+  background: transparent;
+  color: var(--white);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
