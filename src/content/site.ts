@@ -119,6 +119,7 @@ export const photos = {
     { src: "/images/live/octagon-2025/02.jpg", width: 1170, height: 1465, caption: "OCTAGON Concert 2025", alt: "Craig Osae singing on stage at OCTAGON Concert 2025" },
     { src: "/images/craig-osae-smile.jpg", width: 2505, height: 3600, caption: "Studio", alt: "Craig Osae smiling, holding his sunglasses" },
     { src: "/images/live/supernatural-night/02.jpg", width: 1280, height: 989, caption: "Supernatural Night", alt: "Craig Osae performing at Supernatural Night" },
+    { src: "/images/live/supernatural-night/05.jpg", width: 2400, height: 1600, caption: "Supernatural Night", alt: "Craig Osae worshipping with the crowd at Supernatural Night" },
     { src: "/images/craig-osae-stool-bw.jpg", width: 2817, height: 3600, caption: "Studio", alt: "Black-and-white photograph of Craig Osae on a stool" },
     { src: "/images/live/carnival-of-stars/01.jpg", width: 1280, height: 853, caption: "Carnival of Stars", alt: "Craig Osae performing with the band at Carnival of Stars" },
     { src: "/images/craig-osae-chair-denim.jpg", width: 2647, height: 3600, caption: "Studio", alt: "Craig Osae seated on a wooden chair in a black knit and jeans" },
@@ -308,6 +309,8 @@ export const performances: Performance[] = [
       live("supernatural-night", "01", 1280, 989, "Craig Osae singing at Supernatural Night"),
       live("supernatural-night", "02", 1280, 989, "Craig Osae performing at Supernatural Night"),
       live("supernatural-night", "03", 1280, 989, "Craig Osae with the microphone at Supernatural Night"),
+      live("supernatural-night", "05", 2400, 1600, "Craig Osae worshipping with the crowd at Supernatural Night"),
+      live("supernatural-night", "04", 1600, 2400, "Craig Osae in his seat at Supernatural Night, eyes closed in prayer"),
     ],
   },
   {

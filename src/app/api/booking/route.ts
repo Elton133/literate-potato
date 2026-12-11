@@ -81,18 +81,34 @@ export async function POST(request: Request) {
 </div>`;
 
   const resend = new Resend(key);
-  const { error } = await resend.emails.send({
-    from: process.env.BOOKINGS_FROM_EMAIL || "Craig Osae Website <onboarding@resend.dev>",
-    to: [to],
-    subject,
-    text,
-    html,
-    ...(isEmail(reach) ? { replyTo: reach } : {}),
-  });
+  const DEFAULT_FROM = "Craig Osae Website <onboarding@resend.dev>";
+  const customFrom = process.env.BOOKINGS_FROM_EMAIL?.trim();
+  const send = (from: string) =>
+    resend.emails.send({
+      from,
+      to: [to],
+      subject,
+      text,
+      html,
+      ...(isEmail(reach) ? { replyTo: reach } : {}),
+    });
+
+  let { error } = await send(customFrom || DEFAULT_FROM);
+
+  // A custom sender only works once its domain is verified in Resend
+  // (Resend → Domains). Until then, retry once from Resend's default sender
+  // so the enquiry still arrives (Resend only delivers that to the inbox
+  // the Resend account was created with).
+  if (error && customFrom) {
+    console.error("[booking] custom sender refused — retrying with default sender:", error);
+    ({ error } = await send(DEFAULT_FROM));
+  }
 
   if (error) {
     console.error("[booking] Resend error:", error);
-    return json({ ok: false, error: "send-failed" }, 502);
+    // `reason` is Resend's error type (e.g. validation_error, invalid_api_key):
+    // enough to diagnose from the browser, without exposing configuration.
+    return json({ ok: false, error: "send-failed", reason: error.name ?? "unknown" }, 502);
   }
   return json({ ok: true });
 }
