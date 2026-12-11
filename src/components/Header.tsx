@@ -4,10 +4,13 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { PlayControl } from "./audio/PlayControl";
 import styles from "./Header.module.css";
 
-const NAV = [
+/** `also`: further sections the link covers, for the active underline. */
+const NAV: { href: string; label: string; also?: string[] }[] = [
   { href: "#music", label: "Music" },
   { href: "#about", label: "About" },
   { href: "#vision", label: "Vision" },
+  // Gallery and the concert bill sit together — one link for promoters
+  { href: "#media", label: "Live", also: ["#stage"] },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -25,9 +28,11 @@ export function Header() {
       let current: string | null = null;
       // only while the reading line is actually inside a linked section —
       // sections without a nav link (Gallery, Stage…) show no underline
-      for (const { href } of NAV) {
-        const r = document.querySelector(href)?.getBoundingClientRect();
-        if (r && r.top <= line && r.bottom > line) current = href;
+      for (const { href, also = [] } of NAV) {
+        for (const id of [href, ...also]) {
+          const r = document.querySelector(id)?.getBoundingClientRect();
+          if (r && r.top <= line && r.bottom > line) current = href;
+        }
       }
       setActive(current);
     };
